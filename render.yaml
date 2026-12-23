@@ -1,0 +1,43 @@
+# Render Blueprint for AI Production Planner.
+# One Docker web service: FastAPI API + built React frontend on the same URL.
+# Free plan: the service sleeps after idle time and its local disk resets on restart/redeploy.
+# For persistent files, switch the service to a paid plan and attach a disk at /app/backend/data.
+# See docs/RENDER_DEPLOY.md.
+
+services:
+  - type: web
+    name: ai-production-planner-live
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATA_DIR
+        value: /app/backend/data
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: SAP_MODE
+        value: demo
+      - key: SAP_ADAPTER
+        value: odata
+      - key: AI_PROVIDER
+        value: local
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      # Optional live integrations. Leave unset unless you have approved credentials.
+      # - key: SAP_ODATA_BASE_URL
+      #   sync: false
+      # - key: SAP_USERNAME
+      #   sync: false
+      # - key: SAP_PASSWORD
+      #   sync: false
+      # - key: OPENAI_API_KEY
+      #   sync: false

@@ -1,0 +1,20 @@
+# Secrets
+backend/.env
+.env
+*.pem
+
+# Local data and generated files
+backend/data/
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.pytest_cache/
+
+# Frontend dependencies and build output (rebuild with npm run build)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS and editor files
+.DS_Store
+*.log
